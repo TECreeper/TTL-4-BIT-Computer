@@ -1,0 +1,460 @@
+
+Atmeaga32A.elf:     file format elf32-avr
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .text         0000028a  00000000  00000000  00000074  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  1 .data         0000001a  00800060  0000028a  000002fe  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  2 .comment      00000030  00000000  00000000  00000318  2**0
+                  CONTENTS, READONLY
+  3 .note.gnu.avr.deviceinfo 0000003c  00000000  00000000  00000348  2**2
+                  CONTENTS, READONLY
+  4 .debug_aranges 00000060  00000000  00000000  00000384  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  5 .debug_info   00000c04  00000000  00000000  000003e4  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  6 .debug_abbrev 00000679  00000000  00000000  00000fe8  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  7 .debug_line   00000446  00000000  00000000  00001661  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  8 .debug_frame  000000cc  00000000  00000000  00001aa8  2**2
+                  CONTENTS, READONLY, DEBUGGING
+  9 .debug_str    000003d3  00000000  00000000  00001b74  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 10 .debug_loc    000003fe  00000000  00000000  00001f47  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 11 .debug_ranges 00000050  00000000  00000000  00002345  2**0
+                  CONTENTS, READONLY, DEBUGGING
+
+Disassembly of section .text:
+
+00000000 <__vectors>:
+   0:	0c 94 2a 00 	jmp	0x54	; 0x54 <__ctors_end>
+   4:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+   8:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+   c:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  10:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  14:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  18:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  1c:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  20:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  24:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  28:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  2c:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  30:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  34:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  38:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  3c:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  40:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  44:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  48:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  4c:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  50:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+
+00000054 <__ctors_end>:
+  54:	11 24       	eor	r1, r1
+  56:	1f be       	out	0x3f, r1	; 63
+  58:	cf e5       	ldi	r28, 0x5F	; 95
+  5a:	d8 e0       	ldi	r29, 0x08	; 8
+  5c:	de bf       	out	0x3e, r29	; 62
+  5e:	cd bf       	out	0x3d, r28	; 61
+
+00000060 <__do_copy_data>:
+  60:	10 e0       	ldi	r17, 0x00	; 0
+  62:	a0 e6       	ldi	r26, 0x60	; 96
+  64:	b0 e0       	ldi	r27, 0x00	; 0
+  66:	ea e8       	ldi	r30, 0x8A	; 138
+  68:	f2 e0       	ldi	r31, 0x02	; 2
+  6a:	02 c0       	rjmp	.+4      	; 0x70 <__do_copy_data+0x10>
+  6c:	05 90       	lpm	r0, Z+
+  6e:	0d 92       	st	X+, r0
+  70:	aa 37       	cpi	r26, 0x7A	; 122
+  72:	b1 07       	cpc	r27, r17
+  74:	d9 f7       	brne	.-10     	; 0x6c <__do_copy_data+0xc>
+  76:	0e 94 fa 00 	call	0x1f4	; 0x1f4 <main>
+  7a:	0c 94 43 01 	jmp	0x286	; 0x286 <_exit>
+
+0000007e <__bad_interrupt>:
+  7e:	0c 94 00 00 	jmp	0	; 0x0 <__vectors>
+
+00000082 <lcd_pulse_e>:
+// LCD Control Pins on PORTB (PB0 = RS, PB1 = E)
+#define LCD_RS PB0
+#define LCD_E  PB1
+
+static void lcd_pulse_e(void) {
+	PORTB |= (1 << LCD_E);
+  82:	88 b3       	in	r24, 0x18	; 24
+  84:	82 60       	ori	r24, 0x02	; 2
+  86:	88 bb       	out	0x18, r24	; 24
+	#else
+		//round up by default
+		__ticks_dc = (uint32_t)(ceil(fabs(__tmp)));
+	#endif
+
+	__builtin_avr_delay_cycles(__ticks_dc);
+  88:	8a e0       	ldi	r24, 0x0A	; 10
+  8a:	8a 95       	dec	r24
+  8c:	f1 f7       	brne	.-4      	; 0x8a <lcd_pulse_e+0x8>
+  8e:	00 c0       	rjmp	.+0      	; 0x90 <lcd_pulse_e+0xe>
+	_delay_us(2);
+	PORTB &= ~(1 << LCD_E);
+  90:	88 b3       	in	r24, 0x18	; 24
+  92:	8d 7f       	andi	r24, 0xFD	; 253
+  94:	88 bb       	out	0x18, r24	; 24
+  96:	87 ec       	ldi	r24, 0xC7	; 199
+  98:	90 e0       	ldi	r25, 0x00	; 0
+  9a:	01 97       	sbiw	r24, 0x01	; 1
+  9c:	f1 f7       	brne	.-4      	; 0x9a <lcd_pulse_e+0x18>
+  9e:	00 c0       	rjmp	.+0      	; 0xa0 <lcd_pulse_e+0x1e>
+  a0:	00 00       	nop
+  a2:	08 95       	ret
+
+000000a4 <lcd_send_nibble>:
+	_delay_us(50);
+}
+
+static void lcd_send_nibble(uint8_t nibble) {
+	// Clear PD4-PD7, then load upper 4 bits
+	PORTD = (PORTD & 0x0F) | ((nibble & 0x0F) << 4);
+  a4:	22 b3       	in	r18, 0x12	; 18
+  a6:	30 e1       	ldi	r19, 0x10	; 16
+  a8:	83 9f       	mul	r24, r19
+  aa:	c0 01       	movw	r24, r0
+  ac:	11 24       	eor	r1, r1
+  ae:	2f 70       	andi	r18, 0x0F	; 15
+  b0:	82 2b       	or	r24, r18
+  b2:	82 bb       	out	0x12, r24	; 18
+	lcd_pulse_e();
+  b4:	0e 94 41 00 	call	0x82	; 0x82 <lcd_pulse_e>
+  b8:	08 95       	ret
+
+000000ba <lcd_data>:
+	lcd_send_nibble(cmd >> 4);
+	lcd_send_nibble(cmd & 0x0F);
+	if (cmd < 4) _delay_ms(2);
+}
+
+static void lcd_data(uint8_t data) {
+  ba:	cf 93       	push	r28
+  bc:	c8 2f       	mov	r28, r24
+	PORTB |= (1 << LCD_RS);  // RS = 1 for character
+  be:	88 b3       	in	r24, 0x18	; 24
+  c0:	81 60       	ori	r24, 0x01	; 1
+  c2:	88 bb       	out	0x18, r24	; 24
+	lcd_send_nibble(data >> 4);
+  c4:	8c 2f       	mov	r24, r28
+  c6:	82 95       	swap	r24
+  c8:	8f 70       	andi	r24, 0x0F	; 15
+  ca:	0e 94 52 00 	call	0xa4	; 0xa4 <lcd_send_nibble>
+	lcd_send_nibble(data & 0x0F);
+  ce:	8c 2f       	mov	r24, r28
+  d0:	8f 70       	andi	r24, 0x0F	; 15
+  d2:	0e 94 52 00 	call	0xa4	; 0xa4 <lcd_send_nibble>
+}
+  d6:	cf 91       	pop	r28
+  d8:	08 95       	ret
+
+000000da <lcd_print>:
+
+static void lcd_print(const char *str) {
+  da:	cf 93       	push	r28
+  dc:	df 93       	push	r29
+  de:	ec 01       	movw	r28, r24
+	while (*str) {
+  e0:	03 c0       	rjmp	.+6      	; 0xe8 <lcd_print+0xe>
+		lcd_data(*str++);
+  e2:	21 96       	adiw	r28, 0x01	; 1
+  e4:	0e 94 5d 00 	call	0xba	; 0xba <lcd_data>
+	lcd_send_nibble(data >> 4);
+	lcd_send_nibble(data & 0x0F);
+}
+
+static void lcd_print(const char *str) {
+	while (*str) {
+  e8:	88 81       	ld	r24, Y
+  ea:	81 11       	cpse	r24, r1
+  ec:	fa cf       	rjmp	.-12     	; 0xe2 <lcd_print+0x8>
+		lcd_data(*str++);
+	}
+}
+  ee:	df 91       	pop	r29
+  f0:	cf 91       	pop	r28
+  f2:	08 95       	ret
+
+000000f4 <lcd_print_2digit>:
+
+static void lcd_print_2digit(uint8_t val) {
+  f4:	cf 93       	push	r28
+  f6:	df 93       	push	r29
+  f8:	d8 2f       	mov	r29, r24
+	lcd_data('0' + (val / 10));
+  fa:	cd ec       	ldi	r28, 0xCD	; 205
+  fc:	8c 9f       	mul	r24, r28
+  fe:	c1 2d       	mov	r28, r1
+ 100:	11 24       	eor	r1, r1
+ 102:	c6 95       	lsr	r28
+ 104:	c6 95       	lsr	r28
+ 106:	c6 95       	lsr	r28
+ 108:	80 e3       	ldi	r24, 0x30	; 48
+ 10a:	8c 0f       	add	r24, r28
+ 10c:	0e 94 5d 00 	call	0xba	; 0xba <lcd_data>
+	lcd_data('0' + (val % 10));
+ 110:	cc 0f       	add	r28, r28
+ 112:	8c 2f       	mov	r24, r28
+ 114:	88 0f       	add	r24, r24
+ 116:	88 0f       	add	r24, r24
+ 118:	c8 0f       	add	r28, r24
+ 11a:	8d 2f       	mov	r24, r29
+ 11c:	8c 1b       	sub	r24, r28
+ 11e:	80 5d       	subi	r24, 0xD0	; 208
+ 120:	0e 94 5d 00 	call	0xba	; 0xba <lcd_data>
+}
+ 124:	df 91       	pop	r29
+ 126:	cf 91       	pop	r28
+ 128:	08 95       	ret
+
+0000012a <lcd_cmd>:
+	// Clear PD4-PD7, then load upper 4 bits
+	PORTD = (PORTD & 0x0F) | ((nibble & 0x0F) << 4);
+	lcd_pulse_e();
+}
+
+static void lcd_cmd(uint8_t cmd) {
+ 12a:	cf 93       	push	r28
+ 12c:	c8 2f       	mov	r28, r24
+	PORTB &= ~(1 << LCD_RS); // RS = 0 for command
+ 12e:	88 b3       	in	r24, 0x18	; 24
+ 130:	8e 7f       	andi	r24, 0xFE	; 254
+ 132:	88 bb       	out	0x18, r24	; 24
+	lcd_send_nibble(cmd >> 4);
+ 134:	8c 2f       	mov	r24, r28
+ 136:	82 95       	swap	r24
+ 138:	8f 70       	andi	r24, 0x0F	; 15
+ 13a:	0e 94 52 00 	call	0xa4	; 0xa4 <lcd_send_nibble>
+	lcd_send_nibble(cmd & 0x0F);
+ 13e:	8c 2f       	mov	r24, r28
+ 140:	8f 70       	andi	r24, 0x0F	; 15
+ 142:	0e 94 52 00 	call	0xa4	; 0xa4 <lcd_send_nibble>
+	if (cmd < 4) _delay_ms(2);
+ 146:	c4 30       	cpi	r28, 0x04	; 4
+ 148:	30 f4       	brcc	.+12     	; 0x156 <lcd_cmd+0x2c>
+	#else
+		//round up by default
+		__ticks_dc = (uint32_t)(ceil(fabs(__tmp)));
+	#endif
+
+	__builtin_avr_delay_cycles(__ticks_dc);
+ 14a:	8f e3       	ldi	r24, 0x3F	; 63
+ 14c:	9f e1       	ldi	r25, 0x1F	; 31
+ 14e:	01 97       	sbiw	r24, 0x01	; 1
+ 150:	f1 f7       	brne	.-4      	; 0x14e <lcd_cmd+0x24>
+ 152:	00 c0       	rjmp	.+0      	; 0x154 <lcd_cmd+0x2a>
+ 154:	00 00       	nop
+}
+ 156:	cf 91       	pop	r28
+ 158:	08 95       	ret
+
+0000015a <lcd_init>:
+	lcd_data('0' + (val / 10));
+	lcd_data('0' + (val % 10));
+}
+
+static void lcd_init(void) {
+	DDRB |= (1 << LCD_RS) | (1 << LCD_E);
+ 15a:	87 b3       	in	r24, 0x17	; 23
+ 15c:	83 60       	ori	r24, 0x03	; 3
+ 15e:	87 bb       	out	0x17, r24	; 23
+	DDRD |= 0xF0; // PD4-PD7 as outputs
+ 160:	81 b3       	in	r24, 0x11	; 17
+ 162:	80 6f       	ori	r24, 0xF0	; 240
+ 164:	81 bb       	out	0x11, r24	; 17
+ 166:	2f ef       	ldi	r18, 0xFF	; 255
+ 168:	89 ef       	ldi	r24, 0xF9	; 249
+ 16a:	90 e0       	ldi	r25, 0x00	; 0
+ 16c:	21 50       	subi	r18, 0x01	; 1
+ 16e:	80 40       	sbci	r24, 0x00	; 0
+ 170:	90 40       	sbci	r25, 0x00	; 0
+ 172:	e1 f7       	brne	.-8      	; 0x16c <lcd_init+0x12>
+ 174:	00 c0       	rjmp	.+0      	; 0x176 <lcd_init+0x1c>
+ 176:	00 00       	nop
+	_delay_ms(20);
+
+	PORTB &= ~(1 << LCD_RS);
+ 178:	88 b3       	in	r24, 0x18	; 24
+ 17a:	8e 7f       	andi	r24, 0xFE	; 254
+ 17c:	88 bb       	out	0x18, r24	; 24
+	lcd_send_nibble(0x03); _delay_ms(5);
+ 17e:	83 e0       	ldi	r24, 0x03	; 3
+ 180:	0e 94 52 00 	call	0xa4	; 0xa4 <lcd_send_nibble>
+ 184:	8f e1       	ldi	r24, 0x1F	; 31
+ 186:	9e e4       	ldi	r25, 0x4E	; 78
+ 188:	01 97       	sbiw	r24, 0x01	; 1
+ 18a:	f1 f7       	brne	.-4      	; 0x188 <lcd_init+0x2e>
+ 18c:	00 c0       	rjmp	.+0      	; 0x18e <lcd_init+0x34>
+ 18e:	00 00       	nop
+	lcd_send_nibble(0x03); _delay_us(150);
+ 190:	83 e0       	ldi	r24, 0x03	; 3
+ 192:	0e 94 52 00 	call	0xa4	; 0xa4 <lcd_send_nibble>
+	#else
+		//round up by default
+		__ticks_dc = (uint32_t)(ceil(fabs(__tmp)));
+	#endif
+
+	__builtin_avr_delay_cycles(__ticks_dc);
+ 196:	87 e5       	ldi	r24, 0x57	; 87
+ 198:	92 e0       	ldi	r25, 0x02	; 2
+ 19a:	01 97       	sbiw	r24, 0x01	; 1
+ 19c:	f1 f7       	brne	.-4      	; 0x19a <lcd_init+0x40>
+ 19e:	00 c0       	rjmp	.+0      	; 0x1a0 <lcd_init+0x46>
+ 1a0:	00 00       	nop
+	lcd_send_nibble(0x03); _delay_us(150);
+ 1a2:	83 e0       	ldi	r24, 0x03	; 3
+ 1a4:	0e 94 52 00 	call	0xa4	; 0xa4 <lcd_send_nibble>
+ 1a8:	87 e5       	ldi	r24, 0x57	; 87
+ 1aa:	92 e0       	ldi	r25, 0x02	; 2
+ 1ac:	01 97       	sbiw	r24, 0x01	; 1
+ 1ae:	f1 f7       	brne	.-4      	; 0x1ac <lcd_init+0x52>
+ 1b0:	00 c0       	rjmp	.+0      	; 0x1b2 <lcd_init+0x58>
+ 1b2:	00 00       	nop
+	lcd_send_nibble(0x02); // 4-bit mode
+ 1b4:	82 e0       	ldi	r24, 0x02	; 2
+ 1b6:	0e 94 52 00 	call	0xa4	; 0xa4 <lcd_send_nibble>
+
+	lcd_cmd(0x28); // 4-bit, 2 lines, 5x7 font
+ 1ba:	88 e2       	ldi	r24, 0x28	; 40
+ 1bc:	0e 94 95 00 	call	0x12a	; 0x12a <lcd_cmd>
+	lcd_cmd(0x0C); // Display ON, Cursor OFF
+ 1c0:	8c e0       	ldi	r24, 0x0C	; 12
+ 1c2:	0e 94 95 00 	call	0x12a	; 0x12a <lcd_cmd>
+	lcd_cmd(0x06); // Auto-increment cursor
+ 1c6:	86 e0       	ldi	r24, 0x06	; 6
+ 1c8:	0e 94 95 00 	call	0x12a	; 0x12a <lcd_cmd>
+	lcd_cmd(0x01); // Clear screen
+ 1cc:	81 e0       	ldi	r24, 0x01	; 1
+ 1ce:	0e 94 95 00 	call	0x12a	; 0x12a <lcd_cmd>
+ 1d2:	08 95       	ret
+
+000001d4 <read_cpu_port>:
+}
+
+// Read one 74HC173 register (port 0..3) via 74HC139 U2:B
+static uint8_t read_cpu_port(uint8_t port_num) {
+	// Set PC4 (Bit 4) and PC5 (Bit 5) to select Y0..Y3 on U2:B
+	PORTC = (PORTC & 0xCF) | ((port_num & 0x03) << 4);
+ 1d4:	25 b3       	in	r18, 0x15	; 21
+ 1d6:	83 70       	andi	r24, 0x03	; 3
+ 1d8:	30 e1       	ldi	r19, 0x10	; 16
+ 1da:	83 9f       	mul	r24, r19
+ 1dc:	c0 01       	movw	r24, r0
+ 1de:	11 24       	eor	r1, r1
+ 1e0:	2f 7c       	andi	r18, 0xCF	; 207
+ 1e2:	82 2b       	or	r24, r18
+ 1e4:	85 bb       	out	0x15, r24	; 21
+ 1e6:	8a e0       	ldi	r24, 0x0A	; 10
+ 1e8:	8a 95       	dec	r24
+ 1ea:	f1 f7       	brne	.-4      	; 0x1e8 <read_cpu_port+0x14>
+ 1ec:	00 c0       	rjmp	.+0      	; 0x1ee <read_cpu_port+0x1a>
+	_delay_us(2); // Wait for 74HC139 + 74HC173 tri-state settle
+	return (PINC & 0x0F); // Read Q0..Q3 from PC0..PC3
+ 1ee:	83 b3       	in	r24, 0x13	; 19
+}
+ 1f0:	8f 70       	andi	r24, 0x0F	; 15
+ 1f2:	08 95       	ret
+
+000001f4 <main>:
+
+int main(void) {
+	// Configure PORTC: PC0..PC3 as Inputs (shared bus), PC4..PC5 as Outputs (U2:B A, B)
+	DDRC = (DDRC & 0xC0) | 0x30;
+ 1f4:	84 b3       	in	r24, 0x14	; 20
+ 1f6:	80 7c       	andi	r24, 0xC0	; 192
+ 1f8:	80 63       	ori	r24, 0x30	; 48
+ 1fa:	84 bb       	out	0x14, r24	; 20
+	PORTC &= ~0x0F; // Disable internal pull-ups on PC0..PC3
+ 1fc:	85 b3       	in	r24, 0x15	; 21
+ 1fe:	80 7f       	andi	r24, 0xF0	; 240
+ 200:	85 bb       	out	0x15, r24	; 21
+
+	lcd_init();
+ 202:	0e 94 ad 00 	call	0x15a	; 0x15a <lcd_init>
+
+	// Draw static labels once
+	lcd_cmd(0x80); // Line 1, Col 0
+ 206:	80 e8       	ldi	r24, 0x80	; 128
+ 208:	0e 94 95 00 	call	0x12a	; 0x12a <lcd_cmd>
+	lcd_print("BX:00  BY:00");
+ 20c:	80 e6       	ldi	r24, 0x60	; 96
+ 20e:	90 e0       	ldi	r25, 0x00	; 0
+ 210:	0e 94 6d 00 	call	0xda	; 0xda <lcd_print>
+	lcd_cmd(0xC0); // Line 2, Col 0
+ 214:	80 ec       	ldi	r24, 0xC0	; 192
+ 216:	0e 94 95 00 	call	0x12a	; 0x12a <lcd_cmd>
+	lcd_print("PL:00  PR:00");
+ 21a:	8d e6       	ldi	r24, 0x6D	; 109
+ 21c:	90 e0       	ldi	r25, 0x00	; 0
+ 21e:	0e 94 6d 00 	call	0xda	; 0xda <lcd_print>
+
+	while (1) {
+		uint8_t bx = read_cpu_port(0); // U3 (OUT0)
+ 222:	80 e0       	ldi	r24, 0x00	; 0
+ 224:	0e 94 ea 00 	call	0x1d4	; 0x1d4 <read_cpu_port>
+ 228:	08 2f       	mov	r16, r24
+		uint8_t by = read_cpu_port(1); // U5 (OUT1)
+ 22a:	81 e0       	ldi	r24, 0x01	; 1
+ 22c:	0e 94 ea 00 	call	0x1d4	; 0x1d4 <read_cpu_port>
+ 230:	18 2f       	mov	r17, r24
+		uint8_t pl = read_cpu_port(2); // U7 (OUT2)
+ 232:	82 e0       	ldi	r24, 0x02	; 2
+ 234:	0e 94 ea 00 	call	0x1d4	; 0x1d4 <read_cpu_port>
+ 238:	d8 2f       	mov	r29, r24
+		uint8_t pr = read_cpu_port(3); // U6 (OUT3)
+ 23a:	83 e0       	ldi	r24, 0x03	; 3
+ 23c:	0e 94 ea 00 	call	0x1d4	; 0x1d4 <read_cpu_port>
+ 240:	c8 2f       	mov	r28, r24
+
+		// Update numbers in-place without flickering
+		lcd_cmd(0x83); lcd_print_2digit(bx);
+ 242:	83 e8       	ldi	r24, 0x83	; 131
+ 244:	0e 94 95 00 	call	0x12a	; 0x12a <lcd_cmd>
+ 248:	80 2f       	mov	r24, r16
+ 24a:	0e 94 7a 00 	call	0xf4	; 0xf4 <lcd_print_2digit>
+		lcd_cmd(0x8A); lcd_print_2digit(by);
+ 24e:	8a e8       	ldi	r24, 0x8A	; 138
+ 250:	0e 94 95 00 	call	0x12a	; 0x12a <lcd_cmd>
+ 254:	81 2f       	mov	r24, r17
+ 256:	0e 94 7a 00 	call	0xf4	; 0xf4 <lcd_print_2digit>
+		lcd_cmd(0xC3); lcd_print_2digit(pl);
+ 25a:	83 ec       	ldi	r24, 0xC3	; 195
+ 25c:	0e 94 95 00 	call	0x12a	; 0x12a <lcd_cmd>
+ 260:	8d 2f       	mov	r24, r29
+ 262:	0e 94 7a 00 	call	0xf4	; 0xf4 <lcd_print_2digit>
+		lcd_cmd(0xCA); lcd_print_2digit(pr);
+ 266:	8a ec       	ldi	r24, 0xCA	; 202
+ 268:	0e 94 95 00 	call	0x12a	; 0x12a <lcd_cmd>
+ 26c:	8c 2f       	mov	r24, r28
+ 26e:	0e 94 7a 00 	call	0xf4	; 0xf4 <lcd_print_2digit>
+	#else
+		//round up by default
+		__ticks_dc = (uint32_t)(ceil(fabs(__tmp)));
+	#endif
+
+	__builtin_avr_delay_cycles(__ticks_dc);
+ 272:	2f ef       	ldi	r18, 0xFF	; 255
+ 274:	89 ef       	ldi	r24, 0xF9	; 249
+ 276:	90 e0       	ldi	r25, 0x00	; 0
+ 278:	21 50       	subi	r18, 0x01	; 1
+ 27a:	80 40       	sbci	r24, 0x00	; 0
+ 27c:	90 40       	sbci	r25, 0x00	; 0
+ 27e:	e1 f7       	brne	.-8      	; 0x278 <main+0x84>
+ 280:	00 c0       	rjmp	.+0      	; 0x282 <main+0x8e>
+ 282:	00 00       	nop
+ 284:	ce cf       	rjmp	.-100    	; 0x222 <main+0x2e>
+
+00000286 <_exit>:
+ 286:	f8 94       	cli
+
+00000288 <__stop_program>:
+ 288:	ff cf       	rjmp	.-2      	; 0x288 <__stop_program>
