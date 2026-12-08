@@ -1,0 +1,10 @@
+# Writing all output to: G:\cpu\TTL-4-BIT-Computer\C1&C2PCB\C1&C2.log
+set pad_wire_necking on
+bus diagonal
+fanout 5
+route 50
+clean 2
+route 50 16
+clean 2
+filter 5
+recorner diagonal
