@@ -1,40 +1,40 @@
 <?xml version='1.0' encoding='UTF-8' standalone='yes'?>
 <WORKSPACE>
- <FRAME activewindow="0">
+ <FRAME activewindow="2">
   <PLACEMENT>2c0000000000000001000000ffffffffffffffffffffffffffffffff00000000260000002009000004060000</PLACEMENT>
   <WINDOW type="default" module="ISIS">
-   <editor metric="0" gridmajor="25400000" mode="00000000" zoom="0" scale="78" flipped="0" gridminor="508000" gridmode="32" snapidx="2" snap="254000" xcursor="0" orgmode="0" snaprange="162820">
+   <editor metric="0" gridmajor="2540000" mode="00000001" zoom="0" scale="114" flipped="0" gridminor="254000" gridmode="32" snapidx="2" snap="254000" xcursor="0" orgmode="0" snaprange="127000">
     <world y1="-8890000" x1="-12700000" y2="8890000" x2="12700000"/>
-    <centre x="-17937" y="17937"/>
+    <centre x="6295041" y="-2886092"/>
     <origin x="0" y="0"/>
    </editor>
   </WINDOW>
   <WINDOW type="default" module="ARES">
-   <editor metric="1" gridmajor="10000000" mode="00000001" zoom="-1" scale="70" flipped="0" gridminor="500000" gridmode="32" snapidx="3" snap="250000" xcursor="0" orgmode="0" snaprange="181428">
+   <editor metric="1" gridmajor="1000000" mode="00000001" zoom="-1" scale="342" flipped="0" gridminor="250000" gridmode="32" snapidx="3" snap="250000" xcursor="0" orgmode="0" snaprange="125000">
     <world y1="-7620000" x1="-10160000" y2="7620000" x2="10160000"/>
-    <centre x="-4191000" y="508000"/>
+    <centre x="1750000" y="-1500000"/>
     <origin x="0" y="0"/>
    </editor>
   </WINDOW>
   <WINDOW type="VIEW3D" module="VIEW3D">
    <camera>
-    <position x="17635974" y="-14456034" z="64693948"/>
-    <focus x="-4276337" y="-2364540" z="3200894"/>
-    <up x="-59656" y="-983273" z="-172088"/>
+    <position x="-1101051" y="2173119" z="12824485"/>
+    <focus x="-2808856" y="-341223" z="581770"/>
+    <up x="60771" y="-979381" z="192664"/>
    </camera>
   </WINDOW>
  </FRAME>
  <MODULE name="ARES">
-  <editor metric="1" gridmajor="10000000" mode="00000001" zoom="-1" scale="70" flipped="0" gridminor="500000" gridmode="32" snapidx="3" snap="250000" xcursor="0" orgmode="0" snaprange="181428">
+  <editor metric="1" gridmajor="1000000" mode="00000001" zoom="-1" scale="342" flipped="0" gridminor="250000" gridmode="32" snapidx="3" snap="250000" xcursor="0" orgmode="0" snaprange="125000">
    <world y1="-7620000" x1="-10160000" y2="7620000" x2="10160000"/>
-   <centre x="-4191000" y="508000"/>
+   <centre x="1750000" y="-1500000"/>
    <origin x="0" y="0"/>
   </editor>
  </MODULE>
  <MODULE name="ISIS">
-  <editor metric="0" gridmajor="25400000" mode="00000000" zoom="0" scale="78" flipped="0" gridminor="508000" gridmode="32" snapidx="2" snap="254000" xcursor="0" orgmode="0" snaprange="162820">
+  <editor metric="0" gridmajor="2540000" mode="00000001" zoom="0" scale="114" flipped="0" gridminor="254000" gridmode="32" snapidx="2" snap="254000" xcursor="0" orgmode="0" snaprange="127000">
    <world y1="-8890000" x1="-12700000" y2="8890000" x2="12700000"/>
-   <centre x="-17937" y="17937"/>
+   <centre x="6295041" y="-2886092"/>
    <origin x="0" y="0"/>
   </editor>
  </MODULE>
