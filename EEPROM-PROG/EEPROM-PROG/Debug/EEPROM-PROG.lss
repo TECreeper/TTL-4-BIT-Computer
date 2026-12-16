@@ -1,0 +1,622 @@
+
+EEPROM-PROG.elf:     file format elf32-avr
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .text         000002b4  00000000  00000000  00000074  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  1 .data         00000010  00800060  000002b4  00000328  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  2 .comment      00000030  00000000  00000000  00000338  2**0
+                  CONTENTS, READONLY
+  3 .note.gnu.avr.deviceinfo 0000003c  00000000  00000000  00000368  2**2
+                  CONTENTS, READONLY
+  4 .debug_aranges 00000068  00000000  00000000  000003a4  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  5 .debug_info   00000b48  00000000  00000000  0000040c  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  6 .debug_abbrev 0000071d  00000000  00000000  00000f54  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  7 .debug_line   000004c0  00000000  00000000  00001671  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  8 .debug_frame  000000fc  00000000  00000000  00001b34  2**2
+                  CONTENTS, READONLY, DEBUGGING
+  9 .debug_str    000003e6  00000000  00000000  00001c30  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 10 .debug_loc    000004c4  00000000  00000000  00002016  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 11 .debug_ranges 000000a0  00000000  00000000  000024da  2**0
+                  CONTENTS, READONLY, DEBUGGING
+
+Disassembly of section .text:
+
+00000000 <__vectors>:
+   0:	0c 94 2a 00 	jmp	0x54	; 0x54 <__ctors_end>
+   4:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+   8:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+   c:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  10:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  14:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  18:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  1c:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  20:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  24:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  28:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  2c:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  30:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  34:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  38:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  3c:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  40:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  44:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  48:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  4c:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+  50:	0c 94 3f 00 	jmp	0x7e	; 0x7e <__bad_interrupt>
+
+00000054 <__ctors_end>:
+  54:	11 24       	eor	r1, r1
+  56:	1f be       	out	0x3f, r1	; 63
+  58:	cf e5       	ldi	r28, 0x5F	; 95
+  5a:	d8 e0       	ldi	r29, 0x08	; 8
+  5c:	de bf       	out	0x3e, r29	; 62
+  5e:	cd bf       	out	0x3d, r28	; 61
+
+00000060 <__do_copy_data>:
+  60:	10 e0       	ldi	r17, 0x00	; 0
+  62:	a0 e6       	ldi	r26, 0x60	; 96
+  64:	b0 e0       	ldi	r27, 0x00	; 0
+  66:	e4 eb       	ldi	r30, 0xB4	; 180
+  68:	f2 e0       	ldi	r31, 0x02	; 2
+  6a:	02 c0       	rjmp	.+4      	; 0x70 <__do_copy_data+0x10>
+  6c:	05 90       	lpm	r0, Z+
+  6e:	0d 92       	st	X+, r0
+  70:	a0 37       	cpi	r26, 0x70	; 112
+  72:	b1 07       	cpc	r27, r17
+  74:	d9 f7       	brne	.-10     	; 0x6c <__do_copy_data+0xc>
+  76:	0e 94 36 01 	call	0x26c	; 0x26c <main>
+  7a:	0c 94 58 01 	jmp	0x2b0	; 0x2b0 <_exit>
+
+0000007e <__bad_interrupt>:
+  7e:	0c 94 00 00 	jmp	0	; 0x0 <__vectors>
+
+00000082 <EEPROM_Init>:
+// ======================================
+
+void EEPROM_Init(void)
+{
+	// Disable JTAG
+	MCUCSR |= (1 << JTD);
+  82:	84 b7       	in	r24, 0x34	; 52
+  84:	80 68       	ori	r24, 0x80	; 128
+  86:	84 bf       	out	0x34, r24	; 52
+	MCUCSR |= (1 << JTD);
+  88:	84 b7       	in	r24, 0x34	; 52
+  8a:	80 68       	ori	r24, 0x80	; 128
+  8c:	84 bf       	out	0x34, r24	; 52
+
+	// Data bus
+	DDRA = 0xFF;
+  8e:	8f ef       	ldi	r24, 0xFF	; 255
+  90:	8a bb       	out	0x1a, r24	; 26
+
+	// Address A0-A7
+	DDRC = 0xFF;
+  92:	84 bb       	out	0x14, r24	; 20
+
+	// Address A8-A12, WE, OE
+	DDRD |= 0x7F;
+  94:	81 b3       	in	r24, 0x11	; 17
+  96:	8f 67       	ori	r24, 0x7F	; 127
+  98:	81 bb       	out	0x11, r24	; 17
+
+	// CE and LED
+	DDRB |= (1 << CE) | (1 << LED);
+  9a:	87 b3       	in	r24, 0x17	; 23
+  9c:	83 60       	ori	r24, 0x03	; 3
+  9e:	87 bb       	out	0x17, r24	; 23
+
+	// Initial states
+	WE_HIGH();
+  a0:	82 b3       	in	r24, 0x12	; 18
+  a2:	80 62       	ori	r24, 0x20	; 32
+  a4:	82 bb       	out	0x12, r24	; 18
+	OE_HIGH();
+  a6:	82 b3       	in	r24, 0x12	; 18
+  a8:	80 64       	ori	r24, 0x40	; 64
+  aa:	82 bb       	out	0x12, r24	; 18
+	CE_HIGH();
+  ac:	88 b3       	in	r24, 0x18	; 24
+  ae:	81 60       	ori	r24, 0x01	; 1
+  b0:	88 bb       	out	0x18, r24	; 24
+
+	PORTA = 0x00;
+  b2:	1b ba       	out	0x1b, r1	; 27
+	PORTC = 0x00;
+  b4:	15 ba       	out	0x15, r1	; 21
+
+	LED_OFF();
+  b6:	88 b3       	in	r24, 0x18	; 24
+  b8:	8d 7f       	andi	r24, 0xFD	; 253
+  ba:	88 bb       	out	0x18, r24	; 24
+  bc:	08 95       	ret
+
+000000be <EEPROM_SetAddress>:
+// ======================================
+
+void EEPROM_SetAddress(uint16_t address)
+{
+	// A0-A7
+	PORTC = (uint8_t)(address & 0xFF);
+  be:	85 bb       	out	0x15, r24	; 21
+
+	// A8-A12
+	PORTD = (PORTD & 0xE0) |
+  c0:	82 b3       	in	r24, 0x12	; 18
+  c2:	80 7e       	andi	r24, 0xE0	; 224
+  c4:	9f 71       	andi	r25, 0x1F	; 31
+  c6:	98 2b       	or	r25, r24
+  c8:	92 bb       	out	0x12, r25	; 18
+  ca:	08 95       	ret
+
+000000cc <EEPROM_WriteByte>:
+// WRITE BYTE
+// ======================================
+
+void EEPROM_WriteByte(uint16_t address,
+uint8_t data)
+{
+  cc:	cf 93       	push	r28
+  ce:	c6 2f       	mov	r28, r22
+	WE_HIGH();
+  d0:	22 b3       	in	r18, 0x12	; 18
+  d2:	20 62       	ori	r18, 0x20	; 32
+  d4:	22 bb       	out	0x12, r18	; 18
+	OE_HIGH();
+  d6:	22 b3       	in	r18, 0x12	; 18
+  d8:	20 64       	ori	r18, 0x40	; 64
+  da:	22 bb       	out	0x12, r18	; 18
+
+	EEPROM_SetAddress(address);
+  dc:	0e 94 5f 00 	call	0xbe	; 0xbe <EEPROM_SetAddress>
+
+	// Data bus output
+	DDRA = 0xFF;
+  e0:	8f ef       	ldi	r24, 0xFF	; 255
+  e2:	8a bb       	out	0x1a, r24	; 26
+	PORTA = data;
+  e4:	cb bb       	out	0x1b, r28	; 27
+
+	CE_LOW();
+  e6:	88 b3       	in	r24, 0x18	; 24
+  e8:	8e 7f       	andi	r24, 0xFE	; 254
+  ea:	88 bb       	out	0x18, r24	; 24
+	#else
+		//round up by default
+		__ticks_dc = (uint32_t)(ceil(fabs(__tmp)));
+	#endif
+
+	__builtin_avr_delay_cycles(__ticks_dc);
+  ec:	82 e0       	ldi	r24, 0x02	; 2
+  ee:	8a 95       	dec	r24
+  f0:	f1 f7       	brne	.-4      	; 0xee <EEPROM_WriteByte+0x22>
+  f2:	00 c0       	rjmp	.+0      	; 0xf4 <EEPROM_WriteByte+0x28>
+
+	_delay_us(1);
+
+	WE_LOW();
+  f4:	82 b3       	in	r24, 0x12	; 18
+  f6:	8f 7d       	andi	r24, 0xDF	; 223
+  f8:	82 bb       	out	0x12, r24	; 18
+  fa:	92 e0       	ldi	r25, 0x02	; 2
+  fc:	9a 95       	dec	r25
+  fe:	f1 f7       	brne	.-4      	; 0xfc <EEPROM_WriteByte+0x30>
+ 100:	00 c0       	rjmp	.+0      	; 0x102 <EEPROM_WriteByte+0x36>
+	_delay_us(1);
+	WE_HIGH();
+ 102:	82 b3       	in	r24, 0x12	; 18
+ 104:	80 62       	ori	r24, 0x20	; 32
+ 106:	82 bb       	out	0x12, r24	; 18
+
+	CE_HIGH();
+ 108:	88 b3       	in	r24, 0x18	; 24
+ 10a:	81 60       	ori	r24, 0x01	; 1
+ 10c:	88 bb       	out	0x18, r24	; 24
+	#else
+		//round up by default
+		__ticks_dc = (uint32_t)(ceil(fabs(__tmp)));
+	#endif
+
+	__builtin_avr_delay_cycles(__ticks_dc);
+ 10e:	8f e1       	ldi	r24, 0x1F	; 31
+ 110:	9e e4       	ldi	r25, 0x4E	; 78
+ 112:	01 97       	sbiw	r24, 0x01	; 1
+ 114:	f1 f7       	brne	.-4      	; 0x112 <EEPROM_WriteByte+0x46>
+ 116:	00 c0       	rjmp	.+0      	; 0x118 <EEPROM_WriteByte+0x4c>
+ 118:	00 00       	nop
+
+	// Wait for write cycle
+	_delay_ms(10);
+}
+ 11a:	cf 91       	pop	r28
+ 11c:	08 95       	ret
+
+0000011e <EEPROM_ReadByte>:
+
+uint8_t EEPROM_ReadByte(uint16_t address)
+{
+	uint8_t data;
+
+	WE_HIGH();
+ 11e:	22 b3       	in	r18, 0x12	; 18
+ 120:	20 62       	ori	r18, 0x20	; 32
+ 122:	22 bb       	out	0x12, r18	; 18
+	OE_HIGH();
+ 124:	22 b3       	in	r18, 0x12	; 18
+ 126:	20 64       	ori	r18, 0x40	; 64
+ 128:	22 bb       	out	0x12, r18	; 18
+
+	EEPROM_SetAddress(address);
+ 12a:	0e 94 5f 00 	call	0xbe	; 0xbe <EEPROM_SetAddress>
+
+	// Data bus input
+	DDRA = 0x00;
+ 12e:	1a ba       	out	0x1a, r1	; 26
+	PORTA = 0x00;
+ 130:	1b ba       	out	0x1b, r1	; 27
+
+	CE_LOW();
+ 132:	88 b3       	in	r24, 0x18	; 24
+ 134:	8e 7f       	andi	r24, 0xFE	; 254
+ 136:	88 bb       	out	0x18, r24	; 24
+	OE_LOW();
+ 138:	82 b3       	in	r24, 0x12	; 18
+ 13a:	8f 7b       	andi	r24, 0xBF	; 191
+ 13c:	82 bb       	out	0x12, r24	; 18
+	#else
+		//round up by default
+		__ticks_dc = (uint32_t)(ceil(fabs(__tmp)));
+	#endif
+
+	__builtin_avr_delay_cycles(__ticks_dc);
+ 13e:	82 e0       	ldi	r24, 0x02	; 2
+ 140:	8a 95       	dec	r24
+ 142:	f1 f7       	brne	.-4      	; 0x140 <EEPROM_ReadByte+0x22>
+ 144:	00 c0       	rjmp	.+0      	; 0x146 <EEPROM_ReadByte+0x28>
+
+	_delay_us(1);
+
+	data = PINA;
+ 146:	89 b3       	in	r24, 0x19	; 25
+
+	OE_HIGH();
+ 148:	92 b3       	in	r25, 0x12	; 18
+ 14a:	90 64       	ori	r25, 0x40	; 64
+ 14c:	92 bb       	out	0x12, r25	; 18
+	CE_HIGH();
+ 14e:	98 b3       	in	r25, 0x18	; 24
+ 150:	91 60       	ori	r25, 0x01	; 1
+ 152:	98 bb       	out	0x18, r25	; 24
+
+	return data;
+}
+ 154:	08 95       	ret
+
+00000156 <EEPROM_DisableSDP>:
+// ======================================
+
+void EEPROM_DisableSDP(void)
+{
+	// Step 1
+	EEPROM_WriteByte(0x1555, 0xAA);
+ 156:	6a ea       	ldi	r22, 0xAA	; 170
+ 158:	85 e5       	ldi	r24, 0x55	; 85
+ 15a:	95 e1       	ldi	r25, 0x15	; 21
+ 15c:	0e 94 66 00 	call	0xcc	; 0xcc <EEPROM_WriteByte>
+
+	// Step 2
+	EEPROM_WriteByte(0x0AAA, 0x55);
+ 160:	65 e5       	ldi	r22, 0x55	; 85
+ 162:	8a ea       	ldi	r24, 0xAA	; 170
+ 164:	9a e0       	ldi	r25, 0x0A	; 10
+ 166:	0e 94 66 00 	call	0xcc	; 0xcc <EEPROM_WriteByte>
+
+	// Step 3
+	EEPROM_WriteByte(0x1555, 0x80);
+ 16a:	60 e8       	ldi	r22, 0x80	; 128
+ 16c:	85 e5       	ldi	r24, 0x55	; 85
+ 16e:	95 e1       	ldi	r25, 0x15	; 21
+ 170:	0e 94 66 00 	call	0xcc	; 0xcc <EEPROM_WriteByte>
+
+	// Step 4
+	EEPROM_WriteByte(0x1555, 0xAA);
+ 174:	6a ea       	ldi	r22, 0xAA	; 170
+ 176:	85 e5       	ldi	r24, 0x55	; 85
+ 178:	95 e1       	ldi	r25, 0x15	; 21
+ 17a:	0e 94 66 00 	call	0xcc	; 0xcc <EEPROM_WriteByte>
+
+	// Step 5
+	EEPROM_WriteByte(0x0AAA, 0x55);
+ 17e:	65 e5       	ldi	r22, 0x55	; 85
+ 180:	8a ea       	ldi	r24, 0xAA	; 170
+ 182:	9a e0       	ldi	r25, 0x0A	; 10
+ 184:	0e 94 66 00 	call	0xcc	; 0xcc <EEPROM_WriteByte>
+
+	// Step 6
+	EEPROM_WriteByte(0x1555, 0x20);
+ 188:	60 e2       	ldi	r22, 0x20	; 32
+ 18a:	85 e5       	ldi	r24, 0x55	; 85
+ 18c:	95 e1       	ldi	r25, 0x15	; 21
+ 18e:	0e 94 66 00 	call	0xcc	; 0xcc <EEPROM_WriteByte>
+	#else
+		//round up by default
+		__ticks_dc = (uint32_t)(ceil(fabs(__tmp)));
+	#endif
+
+	__builtin_avr_delay_cycles(__ticks_dc);
+ 192:	8f e1       	ldi	r24, 0x1F	; 31
+ 194:	9e e4       	ldi	r25, 0x4E	; 78
+ 196:	01 97       	sbiw	r24, 0x01	; 1
+ 198:	f1 f7       	brne	.-4      	; 0x196 <EEPROM_DisableSDP+0x40>
+ 19a:	00 c0       	rjmp	.+0      	; 0x19c <EEPROM_DisableSDP+0x46>
+ 19c:	00 00       	nop
+ 19e:	08 95       	ret
+
+000001a0 <EEPROM_WriteBlock>:
+// WRITE BLOCK
+// ======================================
+
+uint8_t EEPROM_WriteBlock(const uint8_t *data,
+uint16_t length)
+{
+ 1a0:	ef 92       	push	r14
+ 1a2:	ff 92       	push	r15
+ 1a4:	0f 93       	push	r16
+ 1a6:	1f 93       	push	r17
+ 1a8:	cf 93       	push	r28
+ 1aa:	df 93       	push	r29
+	if (length > EEPROM_SIZE)
+ 1ac:	61 30       	cpi	r22, 0x01	; 1
+ 1ae:	20 e2       	ldi	r18, 0x20	; 32
+ 1b0:	72 07       	cpc	r23, r18
+ 1b2:	90 f4       	brcc	.+36     	; 0x1d8 <EEPROM_WriteBlock+0x38>
+ 1b4:	8b 01       	movw	r16, r22
+ 1b6:	7c 01       	movw	r14, r24
+ 1b8:	c0 e0       	ldi	r28, 0x00	; 0
+ 1ba:	d0 e0       	ldi	r29, 0x00	; 0
+ 1bc:	08 c0       	rjmp	.+16     	; 0x1ce <EEPROM_WriteBlock+0x2e>
+	return 0;
+
+	for (uint16_t i = 0; i < length; i++)
+	{
+		EEPROM_WriteByte(i, data[i]);
+ 1be:	f7 01       	movw	r30, r14
+ 1c0:	ec 0f       	add	r30, r28
+ 1c2:	fd 1f       	adc	r31, r29
+ 1c4:	60 81       	ld	r22, Z
+ 1c6:	ce 01       	movw	r24, r28
+ 1c8:	0e 94 66 00 	call	0xcc	; 0xcc <EEPROM_WriteByte>
+uint16_t length)
+{
+	if (length > EEPROM_SIZE)
+	return 0;
+
+	for (uint16_t i = 0; i < length; i++)
+ 1cc:	21 96       	adiw	r28, 0x01	; 1
+ 1ce:	c0 17       	cp	r28, r16
+ 1d0:	d1 07       	cpc	r29, r17
+ 1d2:	a8 f3       	brcs	.-22     	; 0x1be <EEPROM_WriteBlock+0x1e>
+	{
+		EEPROM_WriteByte(i, data[i]);
+	}
+
+	return 1;
+ 1d4:	81 e0       	ldi	r24, 0x01	; 1
+ 1d6:	01 c0       	rjmp	.+2      	; 0x1da <EEPROM_WriteBlock+0x3a>
+
+uint8_t EEPROM_WriteBlock(const uint8_t *data,
+uint16_t length)
+{
+	if (length > EEPROM_SIZE)
+	return 0;
+ 1d8:	80 e0       	ldi	r24, 0x00	; 0
+	{
+		EEPROM_WriteByte(i, data[i]);
+	}
+
+	return 1;
+}
+ 1da:	df 91       	pop	r29
+ 1dc:	cf 91       	pop	r28
+ 1de:	1f 91       	pop	r17
+ 1e0:	0f 91       	pop	r16
+ 1e2:	ff 90       	pop	r15
+ 1e4:	ef 90       	pop	r14
+ 1e6:	08 95       	ret
+
+000001e8 <EEPROM_Verify>:
+// VERIFY BLOCK
+// ======================================
+
+uint8_t EEPROM_Verify(const uint8_t *data,
+uint16_t length)
+{
+ 1e8:	ef 92       	push	r14
+ 1ea:	ff 92       	push	r15
+ 1ec:	0f 93       	push	r16
+ 1ee:	1f 93       	push	r17
+ 1f0:	cf 93       	push	r28
+ 1f2:	df 93       	push	r29
+ 1f4:	7c 01       	movw	r14, r24
+ 1f6:	8b 01       	movw	r16, r22
+	for (uint16_t i = 0; i < length; i++)
+ 1f8:	c0 e0       	ldi	r28, 0x00	; 0
+ 1fa:	d0 e0       	ldi	r29, 0x00	; 0
+ 1fc:	0a c0       	rjmp	.+20     	; 0x212 <EEPROM_Verify+0x2a>
+	{
+		uint8_t received = EEPROM_ReadByte(i);
+ 1fe:	ce 01       	movw	r24, r28
+ 200:	0e 94 8f 00 	call	0x11e	; 0x11e <EEPROM_ReadByte>
+
+		if (received != data[i])
+ 204:	f7 01       	movw	r30, r14
+ 206:	ec 0f       	add	r30, r28
+ 208:	fd 1f       	adc	r31, r29
+ 20a:	90 81       	ld	r25, Z
+ 20c:	89 13       	cpse	r24, r25
+ 20e:	06 c0       	rjmp	.+12     	; 0x21c <EEPROM_Verify+0x34>
+// ======================================
+
+uint8_t EEPROM_Verify(const uint8_t *data,
+uint16_t length)
+{
+	for (uint16_t i = 0; i < length; i++)
+ 210:	21 96       	adiw	r28, 0x01	; 1
+ 212:	c0 17       	cp	r28, r16
+ 214:	d1 07       	cpc	r29, r17
+ 216:	98 f3       	brcs	.-26     	; 0x1fe <EEPROM_Verify+0x16>
+
+		if (received != data[i])
+		return 0;
+	}
+
+	return 1;
+ 218:	81 e0       	ldi	r24, 0x01	; 1
+ 21a:	01 c0       	rjmp	.+2      	; 0x21e <EEPROM_Verify+0x36>
+	for (uint16_t i = 0; i < length; i++)
+	{
+		uint8_t received = EEPROM_ReadByte(i);
+
+		if (received != data[i])
+		return 0;
+ 21c:	80 e0       	ldi	r24, 0x00	; 0
+	}
+
+	return 1;
+}
+ 21e:	df 91       	pop	r29
+ 220:	cf 91       	pop	r28
+ 222:	1f 91       	pop	r17
+ 224:	0f 91       	pop	r16
+ 226:	ff 90       	pop	r15
+ 228:	ef 90       	pop	r14
+ 22a:	08 95       	ret
+
+0000022c <Indicate_Failure>:
+// LED STATUS
+// ======================================
+
+void Indicate_Failure(void)
+{
+	LED_OFF();
+ 22c:	88 b3       	in	r24, 0x18	; 24
+ 22e:	8d 7f       	andi	r24, 0xFD	; 253
+ 230:	88 bb       	out	0x18, r24	; 24
+
+	while (1)
+	{
+		LED_ON();
+ 232:	88 b3       	in	r24, 0x18	; 24
+ 234:	82 60       	ori	r24, 0x02	; 2
+ 236:	88 bb       	out	0x18, r24	; 24
+ 238:	2f ef       	ldi	r18, 0xFF	; 255
+ 23a:	82 e5       	ldi	r24, 0x52	; 82
+ 23c:	97 e0       	ldi	r25, 0x07	; 7
+ 23e:	21 50       	subi	r18, 0x01	; 1
+ 240:	80 40       	sbci	r24, 0x00	; 0
+ 242:	90 40       	sbci	r25, 0x00	; 0
+ 244:	e1 f7       	brne	.-8      	; 0x23e <Indicate_Failure+0x12>
+ 246:	00 c0       	rjmp	.+0      	; 0x248 <Indicate_Failure+0x1c>
+ 248:	00 00       	nop
+		_delay_ms(300);
+
+		LED_OFF();
+ 24a:	88 b3       	in	r24, 0x18	; 24
+ 24c:	8d 7f       	andi	r24, 0xFD	; 253
+ 24e:	88 bb       	out	0x18, r24	; 24
+ 250:	2f ef       	ldi	r18, 0xFF	; 255
+ 252:	82 e5       	ldi	r24, 0x52	; 82
+ 254:	97 e0       	ldi	r25, 0x07	; 7
+ 256:	21 50       	subi	r18, 0x01	; 1
+ 258:	80 40       	sbci	r24, 0x00	; 0
+ 25a:	90 40       	sbci	r25, 0x00	; 0
+ 25c:	e1 f7       	brne	.-8      	; 0x256 <Indicate_Failure+0x2a>
+ 25e:	00 c0       	rjmp	.+0      	; 0x260 <Indicate_Failure+0x34>
+ 260:	00 00       	nop
+ 262:	e7 cf       	rjmp	.-50     	; 0x232 <Indicate_Failure+0x6>
+
+00000264 <Indicate_Success>:
+	}
+}
+
+void Indicate_Success(void)
+{
+	LED_ON();
+ 264:	88 b3       	in	r24, 0x18	; 24
+ 266:	82 60       	ori	r24, 0x02	; 2
+ 268:	88 bb       	out	0x18, r24	; 24
+ 26a:	ff cf       	rjmp	.-2      	; 0x26a <Indicate_Success+0x6>
+
+0000026c <main>:
+// MAIN
+// ======================================
+
+int main(void)
+{
+	EEPROM_Init();
+ 26c:	0e 94 41 00 	call	0x82	; 0x82 <EEPROM_Init>
+ 270:	2f ef       	ldi	r18, 0xFF	; 255
+ 272:	80 e7       	ldi	r24, 0x70	; 112
+ 274:	92 e0       	ldi	r25, 0x02	; 2
+ 276:	21 50       	subi	r18, 0x01	; 1
+ 278:	80 40       	sbci	r24, 0x00	; 0
+ 27a:	90 40       	sbci	r25, 0x00	; 0
+ 27c:	e1 f7       	brne	.-8      	; 0x276 <main+0xa>
+ 27e:	00 c0       	rjmp	.+0      	; 0x280 <main+0x14>
+ 280:	00 00       	nop
+
+	_delay_ms(100);
+
+	// Disable SDP first
+	EEPROM_DisableSDP();
+ 282:	0e 94 ab 00 	call	0x156	; 0x156 <EEPROM_DisableSDP>
+
+	// Write test data
+	if (!EEPROM_WriteBlock(
+ 286:	60 e1       	ldi	r22, 0x10	; 16
+ 288:	70 e0       	ldi	r23, 0x00	; 0
+ 28a:	80 e6       	ldi	r24, 0x60	; 96
+ 28c:	90 e0       	ldi	r25, 0x00	; 0
+ 28e:	0e 94 d0 00 	call	0x1a0	; 0x1a0 <EEPROM_WriteBlock>
+ 292:	81 11       	cpse	r24, r1
+ 294:	02 c0       	rjmp	.+4      	; 0x29a <main+0x2e>
+	test_data,
+	sizeof(test_data)))
+	{
+		Indicate_Failure();
+ 296:	0e 94 16 01 	call	0x22c	; 0x22c <Indicate_Failure>
+	}
+
+	// Verify written data
+	if (EEPROM_Verify(
+ 29a:	60 e1       	ldi	r22, 0x10	; 16
+ 29c:	70 e0       	ldi	r23, 0x00	; 0
+ 29e:	80 e6       	ldi	r24, 0x60	; 96
+ 2a0:	90 e0       	ldi	r25, 0x00	; 0
+ 2a2:	0e 94 f4 00 	call	0x1e8	; 0x1e8 <EEPROM_Verify>
+ 2a6:	81 11       	cpse	r24, r1
+	test_data,
+	sizeof(test_data)))
+	{
+		Indicate_Success();
+ 2a8:	0e 94 32 01 	call	0x264	; 0x264 <Indicate_Success>
+	}
+	else
+	{
+		Indicate_Failure();
+ 2ac:	0e 94 16 01 	call	0x22c	; 0x22c <Indicate_Failure>
+
+000002b0 <_exit>:
+ 2b0:	f8 94       	cli
+
+000002b2 <__stop_program>:
+ 2b2:	ff cf       	rjmp	.-2      	; 0x2b2 <__stop_program>

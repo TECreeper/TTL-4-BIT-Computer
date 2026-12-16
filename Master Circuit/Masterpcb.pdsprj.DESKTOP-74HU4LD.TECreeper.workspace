@@ -18,7 +18,7 @@
   </WINDOW>
   <WINDOW type="VIEW3D" module="VIEW3D">
    <camera>
-    <position x="-1101051" y="2173119" z="12824485"/>
+    <position x="82581400" y="125375880" z="612717504"/>
     <focus x="-2808856" y="-341223" z="581770"/>
     <up x="60771" y="-979381" z="192664"/>
    </camera>

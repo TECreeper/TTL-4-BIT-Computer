@@ -1,0 +1,20 @@
+G04 PROTEUS GERBER X2 FILE*
+%TF.GenerationSoftware,Labcenter,Proteus,8.13-SP0-Build31525*%
+%TF.CreationDate,2026-12-11T18:46:30+00:00*%
+%TF.FileFunction,NonPlated,1,2,NPTH*%
+%TF.FilePolarity,Positive*%
+%TF.Part,Single*%
+%TF.SameCoordinates,{5a8e8726-b6a8-4dfa-872d-6dce826b1c1a}*%
+%FSLAX45Y45*%
+%MOMM*%
+G01*
+%TA.AperFunction,Profile*%
+%ADD21C,0.203200*%
+%TD.AperFunction*%
+D21*
+X-8000000Y-6000000D02*
+X+8000000Y-6000000D01*
+X+8000000Y+6000000D01*
+X-8000000Y+6000000D01*
+X-8000000Y-6000000D01*
+M02*
