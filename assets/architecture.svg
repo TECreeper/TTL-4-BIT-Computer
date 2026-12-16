@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600" role="img" aria-label="Block diagram of the six subcircuits and the buses between them" xmlns:c2pa="http://c2pa.org/manifest">
+  <style>
+    .t { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+    .blk { fill: #0f2f23; stroke: #d49a52; stroke-width: 2; }
+    .blk-io { fill: #2b1a12; stroke: #ff4d3d; stroke-width: 2; }
+    .h { fill: #eef2e6; font-size: 17px; font-weight: 700; }
+    .s { fill: #9fb8aa; font-size: 12.5px; }
+    .tag { fill: #d49a52; font-size: 12px; font-weight: 700; }
+    .bus { fill: none; stroke: #5fd4b0; stroke-width: 3; stroke-dasharray: 7 9; stroke-linejoin: round; }
+    .ctl { fill: none; stroke: #d49a52; stroke-width: 2; stroke-dasharray: 3 7; stroke-linejoin: round; }
+    .lbl { fill: #cfe0d4; font-size: 11.5px; }
+    @media (prefers-reduced-motion: reduce) { .bus animate, .ctl animate { display: none; } }
+  </style>
+  <defs>
+    <pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="#1d4a38" stroke-width="0.6" opacity="0.5"/>
+    </pattern>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5fd4b0"/>
+    </marker>
+    <marker id="ac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#d49a52"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="600" rx="14" fill="#091a14"/>
+  <rect width="1000" height="600" rx="14" fill="url(#g)"/>
+
+  <!-- ===== top row ===== -->
+  <g class="t">
+    <rect class="blk" x="30" y="40" width="260" height="130" rx="8"/>
+    <text class="tag" x="46" y="64">CIRCUIT 1</text>
+    <text class="h" x="46" y="88">Program Counter</text>
+    <text class="s" x="46" y="112">2× 74HC161 + 2× 74HC283</text>
+    <text class="s" x="46" y="132">8-bit PC, relative jump</text>
+    <text class="s" x="46" y="152">−8 … +7 offset</text>
+
+    <rect class="blk" x="370" y="40" width="260" height="130" rx="8"/>
+    <text class="tag" x="386" y="64">CIRCUIT 2</text>
+    <text class="h" x="386" y="88">ROM + Instruction Reg</text>
+    <text class="s" x="386" y="112">AT28C64B (32 banks × 256 B)</text>
+    <text class="s" x="386" y="132">2× 74HC173 → IR[7:4] opcode</text>
+    <text class="s" x="386" y="152">IR[3:0] operand</text>
+
+    <rect class="blk" x="710" y="40" width="260" height="130" rx="8"/>
+    <text class="tag" x="726" y="64">CIRCUIT 5</text>
+    <text class="h" x="726" y="88">Microcode + Clock</text>
+    <text class="s" x="726" y="112">2× AT28C64B, 74HC74 step FF</text>
+    <text class="s" x="726" y="132">16-bit control word</text>
+    <text class="s" x="726" y="152">4/8 MHz xtal or NE555</text>
+  </g>
+
+  <!-- ===== bottom row ===== -->
+  <g class="t">
+    <rect class="blk" x="30" y="330" width="260" height="130" rx="8"/>
+    <text class="tag" x="46" y="354">CIRCUIT 4</text>
+    <text class="h" x="46" y="378">SRAM + B-Bus Mux</text>
+    <text class="s" x="46" y="402">62256 (16×4), 74HC245</text>
+    <text class="s" x="46" y="422">2× 74HC153 selects</text>
+    <text class="s" x="46" y="442">IMM / RAM / IN / 0</text>
+
+    <rect class="blk" x="370" y="330" width="260" height="130" rx="8"/>
+    <text class="tag" x="386" y="354">CIRCUIT 3</text>
+    <text class="h" x="386" y="378">ALU + ACC + Flags</text>
+    <text class="s" x="386" y="402">74HC283 / 86 / 08 / 32</text>
+    <text class="s" x="386" y="422">74HC153 ×2 + 74HC157 mux</text>
+    <text class="s" x="386" y="442">Z and C flags (74HC74)</text>
+
+    <rect class="blk" x="710" y="330" width="260" height="130" rx="8"/>
+    <text class="tag" x="726" y="354">CIRCUIT 6</text>
+    <text class="h" x="726" y="378">I/O Latches</text>
+    <text class="s" x="726" y="402">4× 74HC173 (OUT0–OUT3)</text>
+    <text class="s" x="726" y="422">74HC139 write + read decode</text>
+    <text class="s" x="726" y="442">shared 4-bit VID_BUS</text>
+
+    <rect class="blk-io" x="710" y="506" width="260" height="68" rx="8"/>
+    <text class="h" x="726" y="534">ATmega328P-PU</text>
+    <text class="s" x="726" y="556">slave GPU · 16 MHz · no game logic</text>
+  </g>
+
+  <!-- ===== buses ===== -->
+  <!-- PC -> ROM -->
+  <path class="bus" d="M290 105 H366" marker-end="url(#ah)"><animate attributeName="stroke-dashoffset" from="16" to="0" dur="0.8s" repeatCount="indefinite"/></path>
+  <text class="t lbl" x="298" y="96">PC[7:0]</text>
+
+  <!-- IR opcode -> microcode -->
+  <path class="bus" d="M630 105 H706" marker-end="url(#ah)"><animate attributeName="stroke-dashoffset" from="16" to="0" dur="0.8s" repeatCount="indefinite"/></path>
+  <text class="t lbl" x="634" y="96">IR[7:4]</text>
+
+  <!-- IR operand -> PC jump adder (back left, under row) -->
+  <path class="bus" d="M420 170 V215 H160 V330" marker-end="url(#ah)"><animate attributeName="stroke-dashoffset" from="16" to="0" dur="1.2s" repeatCount="indefinite"/></path>
+  <text class="t lbl" x="170" y="209">IR[3:0] → SRAM addr, B-mux, I/O sel</text>
+
+  <path class="bus" d="M400 170 V190 H100 V170" marker-end="url(#ah)"><animate attributeName="stroke-dashoffset" from="16" to="0" dur="1.2s" repeatCount="indefinite"/></path>
+  <text class="t lbl" x="110" y="184">jump offset</text>
+
+  <!-- B bus: SRAM -> ALU -->
+  <path class="bus" d="M290 395 H366" marker-end="url(#ah)"><animate attributeName="stroke-dashoffset" from="16" to="0" dur="0.8s" repeatCount="indefinite"/></path>
+  <text class="t lbl" x="298" y="386">B_BUS</text>
+
+  <!-- ACC -> I/O -->
+  <path class="bus" d="M630 395 H706" marker-end="url(#ah)"><animate attributeName="stroke-dashoffset" from="16" to="0" dur="0.8s" repeatCount="indefinite"/></path>
+  <text class="t lbl" x="634" y="386">ACC_OUT</text>
+
+  <!-- ACC -> SRAM write path (under blocks) -->
+  <path class="bus" d="M500 460 V500 H160 V464" marker-end="url(#ah)"><animate attributeName="stroke-dashoffset" from="16" to="0" dur="1.2s" repeatCount="indefinite"/></path>
+  <text class="t lbl" x="208" y="518">ACC_OUT → SRAM write (ST)</text>
+
+  <!-- I/O -> ATmega -->
+  <path class="bus" d="M780 460 V502" marker-end="url(#ah)"><animate attributeName="stroke-dashoffset" from="16" to="0" dur="0.8s" repeatCount="indefinite"/></path>
+  <text class="t lbl" x="790" y="486">VID_BUS[3:0]</text>
+
+  <!-- ATmega -> I/O select (read mux) -->
+  <path class="bus" d="M900 502 V460" marker-end="url(#ah)" style="stroke:#ff4d3d;opacity:.85"><animate attributeName="stroke-dashoffset" from="0" to="16" dur="0.8s" repeatCount="indefinite"/></path>
+  <text class="t lbl" x="908" y="486" style="fill:#ff8a7d">PC4:5</text>
+
+  <!-- control word fan-out -->
+  <path class="ctl" d="M840 170 V250 H500" marker-end="url(#ac)"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.4s" repeatCount="indefinite"/></path>
+  <path class="ctl" d="M500 250 V326" marker-end="url(#ac)"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.4s" repeatCount="indefinite"/></path>
+  <path class="ctl" d="M500 250 H230 V326" marker-end="url(#ac)"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.4s" repeatCount="indefinite"/></path>
+  <path class="ctl" d="M840 250 V326" marker-end="url(#ac)"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.4s" repeatCount="indefinite"/></path>
+  <text class="t lbl" x="520" y="242" style="fill:#d49a52">control word (16-bit)</text>
+
+  <!-- flags feedback -->
+  <path class="ctl" d="M600 326 V300 H666 V120 H706" marker-end="url(#ac)"><animate attributeName="stroke-dashoffset" from="0" to="20" dur="1.4s" repeatCount="indefinite"/></path>
+  <text class="t lbl" x="610" y="318" style="fill:#d49a52">FLAG_Z / FLAG_C</text>
+
+  <!-- legend -->
+  <g class="t" font-size="12">
+    <path d="M30 560 H70" stroke="#5fd4b0" stroke-width="3" stroke-dasharray="7 9" fill="none"/>
+    <text class="lbl" x="80" y="564">data / address</text>
+    <path d="M200 560 H240" stroke="#d49a52" stroke-width="2" stroke-dasharray="3 7" fill="none"/>
+    <text class="lbl" x="250" y="564">control / status</text>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo4NmFlMTU3Zi00YTc0LTQ2YWQtYTMxOS0xZGZlN2IxNjkyYzYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaDeu2T5RAsSYq/PG9G+VwbMAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo5NjdlMGMyNC02YmM4LTRkZDEtYjVlYi1jOTFiNDY4YTJjYjBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo3czOTkkENYVZ7w3xQkOGCwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggX7PCqFU1SCnoq5014alwHAkQHSIn2vc5DofeKj88IGCkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaKON70bh5GghbSYLCyZZfhoAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIP/2z65dXVC5d2rh4Lpxe5XUo+al63M27uRY//opTm9oZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSABZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjg2YWUxNTdmLTRhNzQtNDZhZC1hMzE5LTFkZmU3YjE2OTJjNi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmQyODA4N2U4LTUyNDQtNDIzNi1iMmRkLTg3ZjI5ODI4MWU3OXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBfs8KoVTVIKeirnTXhqXAcCRAdIifa9zkOh94qPzwgYKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgge8aIjfmgNHROoNHcKHB3mL9WV5P6dbYNjCEq9xvB1bKiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggUFkLIDQej5ssAtT3xd3sJzGxSboBmYpVmFtN20SXRTt0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQBSmyG0NnIdHXl4/ovk5jUSb515WqfTMI9C/653w9FIn8V9Lt8pdTtHgciUfpRJD5AFqaks3OXaSJ1jMmqSlkw8=</c2pa:manifest></metadata></svg>
