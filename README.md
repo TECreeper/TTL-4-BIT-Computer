@@ -8,7 +8,7 @@
 ![Instruction](https://img.shields.io/badge/instruction-8--bit-d49a52?style=for-the-badge&labelColor=0f2f23)
 ![Microcode](https://img.shields.io/badge/microcode-2--cycle-ff4d3d?style=for-the-badge&labelColor=0f2f23)
 ![Logic](https://img.shields.io/badge/logic-74HC%20CMOS-eef2e6?style=for-the-badge&labelColor=0f2f23)
-![Team](https://img.shields.io/badge/team-9%20engineers-9fb8aa?style=for-the-badge&labelColor=0f2f23)
+![Team](https://img.shields.io/badge/team-7%20engineers-9fb8aa?style=for-the-badge&labelColor=0f2f23)
 
 **A processor built from discrete 74HC chips. It runs the whole Pong game, and a separate ATmega328P just draws what the CPU tells it.**
 
