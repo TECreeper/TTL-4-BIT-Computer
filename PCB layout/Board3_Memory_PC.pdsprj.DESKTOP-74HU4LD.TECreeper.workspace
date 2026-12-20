@@ -18,9 +18,9 @@
   </WINDOW>
   <WINDOW type="VIEW3D" module="VIEW3D">
    <camera>
-    <position x="-711012" y="-75359" z="17221890"/>
-    <focus x="157571" y="276432" z="-1078063"/>
-    <up x="30998" y="999304" z="20681"/>
+    <position x="0" y="-11266904" z="11266904"/>
+    <focus x="0" y="0" z="0"/>
+    <up x="0" y="707106" z="707106"/>
    </camera>
   </WINDOW>
   <WINDOW type="default" module="GVIEW">
